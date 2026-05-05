@@ -1,0 +1,1922 @@
+Computer Networks Crash Course - comprehensive Hinglish study guide HTML
+html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CN Crash Course — Exam Eve 🔥</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --card: #1a1e2b;
+    --border: #252a3a;
+    --accent: #7c6af7;
+    --accent2: #f7706a;
+    --accent3: #4ecdc4;
+    --accent4: #f9c846;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --green: #56cf87;
+    --orange: #f0954a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a1025 0%, #0d1a2e 50%, #0d1a1a 100%);
+    padding: 40px 40px 30px;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .header h1 { font-size: 1.5rem; font-weight: 800; }
+  .header h1 span { color: var(--accent); }
+  .header .badge {
+    background: var(--accent2);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+  /* LAYOUT */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 73px;
+    height: calc(100vh - 73px);
+    overflow-y: auto;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .sidebar-section { padding: 6px 16px; }
+  .sidebar-section .unit-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 0 6px;
+    display: block;
+  }
+  .sidebar-section a {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-section a:hover,
+  .sidebar-section a.active {
+    background: rgba(124,106,247,0.12);
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  /* MAIN */
+  .main { flex: 1; padding: 36px 40px; max-width: 900px; }
+
+  /* TOPIC BLOCK */
+  .topic-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(124,106,247,0.08), transparent);
+  }
+  .topic-num {
+    background: var(--accent);
+    color: white;
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .topic-header h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .topic-header .topic-unit {
+    margin-left: auto;
+    font-size: 0.7rem;
+    background: var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .topic-body { padding: 22px 24px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* EXPLANATION */
+  .explain-box {
+    background: rgba(78,205,196,0.06);
+    border: 1px solid rgba(78,205,196,0.2);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .explain-box p { margin-bottom: 10px; }
+  .explain-box p:last-child { margin-bottom: 0; }
+
+  /* KEYWORDS */
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .kw {
+    background: rgba(247,112,106,0.12);
+    border: 1px solid rgba(247,112,106,0.3);
+    color: var(--accent2);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+
+  /* POINTS */
+  .points-list { list-style: none; }
+  .points-list li {
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding-left: 20px;
+    position: relative;
+    font-size: 0.88rem;
+  }
+  .points-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent3);
+  }
+  .points-list li:last-child { border-bottom: none; }
+
+  /* QUESTIONS */
+  .q-section { margin-bottom: 16px; }
+  .q-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .q3 { background: rgba(86,207,135,0.15); color: var(--green); }
+  .q5 { background: rgba(240,149,74,0.15); color: var(--orange); }
+  .q10 { background: rgba(247,112,106,0.15); color: var(--accent2); }
+  .q-list { list-style: none; }
+  .q-list li {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+  }
+  .q3-border li { border-left-color: var(--green); }
+  .q5-border li { border-left-color: var(--orange); }
+  .q10-border li { border-left-color: var(--accent2); }
+
+  /* MNEMONIC */
+  .mnemonic-box {
+    background: linear-gradient(135deg, rgba(249,200,70,0.08), rgba(124,106,247,0.08));
+    border: 1px solid rgba(249,200,70,0.25);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .mnemonic-box .trick-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent4);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .mnemonic-highlight {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent4);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .mnemonic-box p { font-size: 0.85rem; color: var(--muted); }
+
+  /* REVISION CARD */
+  .revision-box {
+    background: rgba(124,106,247,0.06);
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .revision-box ul { list-style: none; }
+  .revision-box li {
+    padding: 5px 0;
+    font-size: 0.85rem;
+    padding-left: 20px;
+    position: relative;
+  }
+  .revision-box li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* UNIT DIVIDER */
+  .unit-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 28px;
+  }
+  .unit-divider .unit-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: white;
+    background: var(--accent);
+    padding: 6px 18px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .unit-divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+  th { background: rgba(124,106,247,0.15); color: var(--accent); padding: 8px 12px; text-align: left; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* HIGHLIGHT */
+  .hl { color: var(--accent3); font-weight: 700; }
+  .hl2 { color: var(--accent4); font-weight: 700; }
+  .hl3 { color: var(--accent2); font-weight: 700; }
+
+  .tip {
+    background: rgba(249,200,70,0.06);
+    border: 1px solid rgba(249,200,70,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+  .tip strong { color: var(--accent4); }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    .sidebar { display: none; }
+    .main { padding: 20px; }
+    .header { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔥 CN Crash Course — <span>Exam Eve Edition</span></h1>
+  <span class="badge">📅 KAL HAI EXAM!</span>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <span class="unit-label">📦 Unit 03 — Network Layer</span>
+    <a href="#nl-intro">Network Layer Intro</a>
+    <a href="#addressing">Addressing & IPv4</a>
+    <a href="#subnetting">Subnetting</a>
+    <a href="#icmpv4">ICMPv4</a>
+    <a href="#routing">Unicast & Multicast Routing</a>
+    <a href="#ipv6">IPv6 & ICMPv6</a>
+    <span class="unit-label">🌐 Unit 03 — Application Layer</span>
+    <a href="#app-paradigm">Paradigms & Client-Server</a>
+    <a href="#std-apps">Standard Applications</a>
+    <a href="#p2p">P2P</a>
+    <a href="#socket-intro">Socket Programming (Intro)</a>
+    <span class="unit-label">🎬 Unit 04 — Multimedia & QoS</span>
+    <a href="#multimedia">Multimedia & QoS</a>
+    <span class="unit-label">🛠 Unit 04 — Network Mgmt</span>
+    <a href="#snmp">SNMP & ASN.1</a>
+    <span class="unit-label">🔐 Unit 04 — Security</span>
+    <a href="#ciphers">Ciphers</a>
+    <a href="#security">App/Transport/Network Security</a>
+    <a href="#firewalls">Firewalls</a>
+    <span class="unit-label">💻 Unit 04 — Programming</span>
+    <a href="#socket-prog">Socket Programming</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ======== UNIT 3 DIVIDER ======== -->
+<div class="unit-divider">
+  <div class="unit-title">📦 Unit 03 — Network Layer</div>
+  <hr>
+</div>
+
+<!-- 1. NETWORK LAYER INTRO -->
+<div class="topic-block" id="nl-intro">
+  <div class="topic-header">
+    <div class="topic-num">01</div>
+    <h2>Network Layer — Introduction</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'nl-intro-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'nl-intro-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'nl-intro-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'nl-intro-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'nl-intro-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="nl-intro-explain">
+      <div class="explain-box">
+        <p>Socho ek packet delivery service hai. <span class="hl">Network Layer (Layer 3)</span> woh service hai jo decide karti hai ki <strong>"packet kahan se kahan jaayega"</strong> — route choose karna iska kaam hai.</p>
+        <p><strong>Main functions:</strong></p>
+        <ul class="points-list">
+          <li><strong>Logical Addressing:</strong> Har device ko ek unique IP address milta hai</li>
+          <li><strong>Routing:</strong> Packet ka best path decide karna (routers ka kaam)</li>
+          <li><strong>Packetizing:</strong> Data ko packets mein todna</li>
+          <li><strong>Forwarding:</strong> Packet receive karke next hop pe bhejdo</li>
+          <li><strong>Fragmentation:</strong> Bade packet ko chhote pieces mein todna</li>
+        </ul>
+        <br>
+        <p><strong>Connection types:</strong> <span class="hl2">Connectionless</span> (IP - har packet apni raah jaata hai) vs <span class="hl3">Connection-oriented</span> (ATM - pehle circuit banao)</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="nl-intro-keys">
+      <div class="keywords">
+        <span class="kw">Routing</span><span class="kw">Forwarding</span><span class="kw">Logical Addressing</span>
+        <span class="kw">Packetizing</span><span class="kw">Fragmentation</span><span class="kw">Connectionless</span>
+        <span class="kw">Datagram</span><span class="kw">Virtual Circuit</span><span class="kw">TTL</span>
+        <span class="kw">Router</span><span class="kw">Next Hop</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="nl-intro-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>Network Layer ke main functions kya hain? (3)</li>
+          <li>Routing aur Forwarding mein difference explain karo.</li>
+          <li>Connectionless aur Connection-oriented services mein farq kya hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>Network Layer ki services aur functions detail mein samjhao.</li>
+          <li>Datagram vs Virtual Circuit approach compare karo with diagram.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Network Layer ka role TCP/IP stack mein explain karo. Routing, Forwarding, Fragmentation, Addressing ke saath poora explain karo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="nl-intro-rev">
+      <div class="revision-box">
+        <ul>
+          <li>Layer 3 = Network Layer = IP address ka layer</li>
+          <li>Router Network Layer pe operate karta hai</li>
+          <li>Routing = path decide karna | Forwarding = uss path pe bhejna</li>
+          <li>IP = Connectionless (best-effort delivery)</li>
+          <li>TTL field se packet infinite loop mein nahi ghoomta</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="nl-intro-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 Trick to Remember Network Layer Functions</span>
+        <span class="mnemonic-highlight">R-F-P-L-F</span>
+        <p><strong>R</strong>outing → <strong>F</strong>orwarding → <strong>P</strong>acketizing → <strong>L</strong>ogical Addressing → <strong>F</strong>ragmentation</p>
+        <p style="margin-top:8px;">Yaad karo: <em>"Really Fast Packets Leave Fast"</em> 🚀</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. ADDRESSING & IPv4 -->
+<div class="topic-block" id="addressing">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent2)">02</div>
+    <h2>Internet Addressing & IPv4</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'addr-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'addr-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'addr-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'addr-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'addr-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="addr-explain">
+      <div class="explain-box">
+        <p><strong>IPv4 address:</strong> 32-bit number, dotted decimal form mein likhte hain. Jaise: <span class="hl">192.168.1.1</span></p>
+        <p><strong>Classes of IP:</strong></p>
+        <table>
+          <tr><th>Class</th><th>Range (1st Octet)</th><th>Default Mask</th><th>Use</th></tr>
+          <tr><td>A</td><td>1–126</td><td>255.0.0.0 (/8)</td><td>Large networks</td></tr>
+          <tr><td>B</td><td>128–191</td><td>255.255.0.0 (/16)</td><td>Medium networks</td></tr>
+          <tr><td>C</td><td>192–223</td><td>255.255.255.0 (/24)</td><td>Small networks</td></tr>
+          <tr><td>D</td><td>224–239</td><td>—</td><td>Multicast</td></tr>
+          <tr><td>E</td><td>240–255</td><td>—</td><td>Experimental</td></tr>
+        </table>
+        <br>
+        <p><strong>IPv4 Header key fields:</strong> Version, Header Length, TTL, Protocol, Source IP, Destination IP, Flags (DF, MF), Fragment Offset.</p>
+        <p><strong>Private IP ranges:</strong> 10.x.x.x, 172.16-31.x.x, 192.168.x.x</p>
+        <div class="tip"><strong>⚡ Exam tip:</strong> 127.0.0.1 = loopback address (apne aap ko test karna)</div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="addr-keys">
+      <div class="keywords">
+        <span class="kw">IPv4</span><span class="kw">32-bit</span><span class="kw">Dotted Decimal</span>
+        <span class="kw">Classful</span><span class="kw">CIDR</span><span class="kw">Subnet Mask</span>
+        <span class="kw">Network ID</span><span class="kw">Host ID</span><span class="kw">Broadcast</span>
+        <span class="kw">Private IP</span><span class="kw">Loopback</span><span class="kw">NAT</span>
+        <span class="kw">Header Format</span><span class="kw">TTL</span><span class="kw">Fragment Offset</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="addr-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>IP address classes explain karo (A, B, C, D, E).</li>
+          <li>Private IP addresses kya hote hain? Examples do.</li>
+          <li>IPv4 header mein TTL field ka kya kaam hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>IPv4 datagram header format explain karo with all fields.</li>
+          <li>Classful vs Classless (CIDR) addressing compare karo.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>IPv4 addressing poori detail mein explain karo — classes, header format, fragmentation, and limitations. IPv6 ki zaroorat kyun padi?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="addr-rev">
+      <div class="revision-box">
+        <ul>
+          <li>IPv4 = 32 bits = 4 octets (0-255 each)</li>
+          <li>Class A: starts 0, Class B: starts 10, Class C: starts 110</li>
+          <li>Header size = 20 bytes (minimum), max 60 bytes</li>
+          <li>DF flag = Don't Fragment, MF flag = More Fragments</li>
+          <li>Fragment Offset = position of fragment (in 8-byte units)</li>
+          <li>Broadcast = all host bits = 1 | Network = all host bits = 0</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="addr-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 IP Classes yaad karne ka trick</span>
+        <span class="mnemonic-highlight">"A Big Cat Dog Eats"</span>
+        <p>A=1-126 | B=128-191 | C=192-223 | D=224-239 | E=240-255</p>
+        <br>
+        <span class="trick-label">Header Fields Order:</span>
+        <span class="mnemonic-highlight">VeHiTOS → TP → IDf → FO → TTL → Pro → CS → Src → Dst</span>
+        <p>Version, Header len, TOS → Total len → ID, flags → Frag Offset → TTL → Protocol → Checksum → Source → Dest</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. SUBNETTING -->
+<div class="topic-block" id="subnetting">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent3)">03</div>
+    <h2>Subnetting</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'sub-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sub-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sub-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sub-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sub-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="sub-explain">
+      <div class="explain-box">
+        <p>Subnetting = ek bade network ko chhote-chhote pieces (subnets) mein todna. Jaise ek colony ko alag-alag blocks mein baantna.</p>
+        <p><strong>Kyun?</strong> Better management, security, traffic control.</p>
+        <p><strong>Subnet Mask:</strong> Batata hai konsa part Network ID hai aur konsa Host ID. Jaise 255.255.255.0 matlab pehle 24 bits = network.</p>
+        <p><strong>Formula:</strong></p>
+        <ul class="points-list">
+          <li>Subnets = 2<sup>n</sup> (n = borrowed bits from host part)</li>
+          <li>Hosts per subnet = 2<sup>h</sup> − 2 (h = remaining host bits)</li>
+          <li>−2 because: Network address + Broadcast address</li>
+        </ul>
+        <br>
+        <p><strong>Example:</strong> 192.168.1.0/26 → 26 bits network, 6 bits host → 2⁶−2 = 62 hosts, 2² = 4 subnets</p>
+        <div class="tip"><strong>⚡ Exam tip:</strong> Subnetting calculation question ZAROOR aata hai — practice karo 2-3!</div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sub-keys">
+      <div class="keywords">
+        <span class="kw">Subnet Mask</span><span class="kw">CIDR Notation /xx</span>
+        <span class="kw">Network Address</span><span class="kw">Broadcast Address</span>
+        <span class="kw">Usable Hosts</span><span class="kw">2^n subnets</span>
+        <span class="kw">2^h - 2 hosts</span><span class="kw">VLSM</span><span class="kw">Supernetting</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sub-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>Subnetting kya hai aur kyun use karte hain?</li>
+          <li>192.168.10.0/28 ke liye subnet mask, hosts, aur network/broadcast address nikalo.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>172.16.0.0 network ko 8 subnets mein divide karo. Har subnet ka range, network ID, broadcast ID batao.</li>
+          <li>CIDR aur VLSM kya hai? Subnetting mein inka role explain karo.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Class C address 200.10.20.0 ko subnets mein divide karo jisme at least 30 hosts per subnet ho. Poori working dikhao with all subnet details.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sub-rev">
+      <div class="revision-box">
+        <ul>
+          <li>Network Address = sabse pehla address (host bits = 0)</li>
+          <li>Broadcast = sabse aakhri (host bits = 1)</li>
+          <li>Usable hosts = 2<sup>h</sup> − 2</li>
+          <li>VLSM = Variable Length Subnet Masking (different size subnets)</li>
+          <li>Supernetting = multiple networks ko ek mein combine karna (CIDR)</li>
+          <li>/24 = 256 IPs, 254 usable | /25 = 128 IPs, 126 usable | /26 = 64 IPs, 62 usable</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sub-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 Quick Calculation Trick</span>
+        <span class="mnemonic-highlight">2^n → 2^h − 2</span>
+        <p>Borrowed bits → Subnets banate hain (2^n)</p>
+        <p>Baaki bits → Hosts banate hain (2^h − 2)</p>
+        <p style="margin-top:8px;">Shortcut chart yaad karo: /25=126, /26=62, /27=30, /28=14, /29=6, /30=2 hosts</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. ICMPv4 -->
+<div class="topic-block" id="icmpv4">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent4); color:#000">04</div>
+    <h2>ICMPv4</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'icmp-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'icmp-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'icmp-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'icmp-rev')">📝 Revision</button>
+    </div>
+
+    <div class="tab-content active" id="icmp-explain">
+      <div class="explain-box">
+        <p><span class="hl">ICMP = Internet Control Message Protocol</span>. Yeh IP ka "helper" hai — errors aur diagnostic messages bhejne ke liye use hota hai. IP ke andar hi kaam karta hai.</p>
+        <p><strong>Common ICMP Messages:</strong></p>
+        <table>
+          <tr><th>Type</th><th>Message</th><th>Real Life Example</th></tr>
+          <tr><td>0</td><td>Echo Reply</td><td>Ping ka reply</td></tr>
+          <tr><td>3</td><td>Destination Unreachable</td><td>"Yaar woh route nahi mila"</td></tr>
+          <tr><td>5</td><td>Redirect</td><td>"Iss route se jao, better hai"</td></tr>
+          <tr><td>8</td><td>Echo Request</td><td>Ping command</td></tr>
+          <tr><td>11</td><td>Time Exceeded (TTL=0)</td><td>Traceroute mein use hota hai</td></tr>
+        </table>
+        <br>
+        <p><strong>Tools using ICMP:</strong> <span class="hl2">ping</span> (Echo Request/Reply), <span class="hl2">traceroute</span> (TTL exceeded)</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="icmp-keys">
+      <div class="keywords">
+        <span class="kw">Echo Request (Type 8)</span><span class="kw">Echo Reply (Type 0)</span>
+        <span class="kw">Dest. Unreachable (Type 3)</span><span class="kw">TTL Exceeded (Type 11)</span>
+        <span class="kw">Redirect (Type 5)</span><span class="kw">ping</span><span class="kw">traceroute</span>
+        <span class="kw">Error Reporting</span><span class="kw">Query Messages</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="icmp-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>ICMPv4 kya hai? Iska kya kaam hai?</li>
+          <li>ping aur traceroute mein ICMP kaise use hota hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>ICMPv4 message types explain karo (error aur query categories).</li>
+          <li>"Destination Unreachable" aur "Time Exceeded" messages detail mein samjhao.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="icmp-rev">
+      <div class="revision-box">
+        <ul>
+          <li>ICMP = Network Layer pe kaam karta hai, IP ke saath</li>
+          <li>2 categories: Error Reporting + Query/Informational</li>
+          <li>Ping = Type 8 (Request) + Type 0 (Reply)</li>
+          <li>TTL Expired = Type 11 — traceroute isi pe kaam karta hai</li>
+          <li>ICMP data deliver nahi karta — sirf control messages</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. ROUTING -->
+<div class="topic-block" id="routing">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--green)">05</div>
+    <h2>Unicast & Multicast Routing</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'route-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'route-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'route-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'route-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'route-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="route-explain">
+      <div class="explain-box">
+        <p><strong>Unicast Routing:</strong> Ek source → ek destination. Normal internet traffic.</p>
+        <p><strong>Routing Protocols:</strong></p>
+        <table>
+          <tr><th>Protocol</th><th>Type</th><th>Algorithm</th><th>Key Feature</th></tr>
+          <tr><td>RIP</td><td>IGP/Distance Vector</td><td>Bellman-Ford</td><td>Hop count (max 15)</td></tr>
+          <tr><td>OSPF</td><td>IGP/Link State</td><td>Dijkstra (SPF)</td><td>Area-based, fast converge</td></tr>
+          <tr><td>BGP</td><td>EGP/Path Vector</td><td>Best Path Selection</td><td>Internet backbone</td></tr>
+          <tr><td>EIGRP</td><td>IGP/Hybrid</td><td>DUAL</td><td>Cisco proprietary</td></tr>
+        </table>
+        <br>
+        <p><strong>Multicast Routing:</strong> Ek source → multiple receivers (group). Jaise YouTube live stream.</p>
+        <p>Multicast address range: <span class="hl">224.0.0.0 – 239.255.255.255</span> (Class D)</p>
+        <p><strong>Protocols:</strong> IGMP (group join/leave), DVMRP, PIM (Sparse/Dense mode)</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="route-keys">
+      <div class="keywords">
+        <span class="kw">RIP</span><span class="kw">OSPF</span><span class="kw">BGP</span>
+        <span class="kw">Distance Vector</span><span class="kw">Link State</span><span class="kw">Path Vector</span>
+        <span class="kw">Routing Table</span><span class="kw">Convergence</span><span class="kw">IGP vs EGP</span>
+        <span class="kw">IGMP</span><span class="kw">Multicast Group</span><span class="kw">PIM</span>
+        <span class="kw">Dijkstra</span><span class="kw">Bellman-Ford</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="route-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>Distance Vector aur Link State routing mein kya farq hai?</li>
+          <li>RIP protocol ki limitations kya hain?</li>
+          <li>Multicast routing kya hai? Unicast se kaise alag hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>OSPF protocol kaise kaam karta hai? Dijkstra algorithm ka use explain karo.</li>
+          <li>RIP vs OSPF vs BGP compare karo table format mein.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Unicast routing protocols (RIP, OSPF, BGP) ko detail mein compare karo. Distance Vector, Link State, Path Vector concepts explain karo with advantages/disadvantages.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="route-rev">
+      <div class="revision-box">
+        <ul>
+          <li>RIP: simple, max 15 hops, slow convergence, UDP port 520</li>
+          <li>OSPF: fast, scalable, uses areas, IP protocol 89</li>
+          <li>BGP: Internet routing, uses TCP port 179, policy-based</li>
+          <li>IGP = within AS (Autonomous System) | EGP = between AS</li>
+          <li>IGMP = hosts use karke multicast group join karte hain</li>
+          <li>Count to Infinity problem = Distance Vector ka issue</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="route-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 Routing Protocols Trick</span>
+        <span class="mnemonic-highlight">RIP = "Really Inefficient Protocol"</span>
+        <p>Max 15 hops — isse bada network handle nahi kar sakta!</p>
+        <br>
+        <span class="mnemonic-highlight">OSPF = "Open Shortest Path First"</span>
+        <p>Link State = poore map ka pata hai. Distance Vector = sirf neighbor ka pata hai.</p>
+        <p style="margin-top:8px;"><strong>BGP</strong> = "Big Gateway Protocol" — poore internet ka backbone!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. IPv6 & ICMPv6 -->
+<div class="topic-block" id="ipv6">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--orange)">06</div>
+    <h2>IPv6 & ICMPv6</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'ipv6-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'ipv6-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'ipv6-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'ipv6-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'ipv6-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="ipv6-explain">
+      <div class="explain-box">
+        <p><span class="hl">IPv6 = 128-bit address</span>. IPv4 mein addresses khatam ho rahe the (sirf 4 billion), toh IPv6 aaya — 340 undecillion addresses! 😱</p>
+        <p><strong>Format:</strong> 8 groups of 4 hex digits: <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></p>
+        <p><strong>Shorthand rules:</strong></p>
+        <ul class="points-list">
+          <li>Leading zeros hata do: 0db8 → db8</li>
+          <li>Consecutive zero groups → :: (sirf ek baar)</li>
+        </ul>
+        <br>
+        <p><strong>IPv6 vs IPv4 improvements:</strong></p>
+        <table>
+          <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+          <tr><td>Address size</td><td>32 bits</td><td>128 bits</td></tr>
+          <tr><td>Header size</td><td>20-60 bytes (variable)</td><td>40 bytes (fixed!)</td></tr>
+          <tr><td>Fragmentation</td><td>Routers can fragment</td><td>Only source can fragment</td></tr>
+          <tr><td>Checksum</td><td>In header</td><td>Removed (transport handles)</td></tr>
+          <tr><td>NAT</td><td>Required</td><td>Not needed</td></tr>
+          <tr><td>Security</td><td>Optional (IPSec)</td><td>Built-in IPSec</td></tr>
+        </table>
+        <br>
+        <p><strong>ICMPv6:</strong> IPv6 ka helper. ARP ki jagah <span class="hl2">NDP (Neighbor Discovery Protocol)</span> use karta hai. Neighbor Solicitation + Advertisement messages.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="ipv6-keys">
+      <div class="keywords">
+        <span class="kw">128-bit</span><span class="kw">Hexadecimal</span><span class="kw">Fixed 40-byte header</span>
+        <span class="kw">Flow Label</span><span class="kw">Extension Headers</span><span class="kw">NDP</span>
+        <span class="kw">Neighbor Discovery</span><span class="kw">Stateless Autoconfig</span>
+        <span class="kw">Link Local (fe80::)</span><span class="kw">Global Unicast (2001::)</span>
+        <span class="kw">Loopback ::1</span><span class="kw">ICMPv6</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="ipv6-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>IPv6 ko IPv4 pe kyun prefer karte hain? 3 reasons do.</li>
+          <li>IPv6 address representation rules kya hain?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>IPv4 aur IPv6 headers compare karo. Kya changes aaye?</li>
+          <li>ICMPv6 ka kya role hai? NDP kya hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>IPv6 ki features, address types, header format, aur ICMPv6 detail mein explain karo. IPv4 se migration strategies bhi batao (Dual Stack, Tunneling, Translation).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="ipv6-rev">
+      <div class="revision-box">
+        <ul>
+          <li>IPv6 = 128 bits | IPv4 = 32 bits</li>
+          <li>IPv6 header = fixed 40 bytes (IPv4 was variable)</li>
+          <li>No broadcast in IPv6 (replaced by multicast/anycast)</li>
+          <li>3 types: Unicast, Multicast, Anycast (no broadcast!)</li>
+          <li>Loopback = ::1 (IPv4 mein 127.0.0.1)</li>
+          <li>Migration: Dual Stack, Tunneling, Translation (NAT64)</li>
+          <li>ICMPv6 = Router/Neighbor Discovery + error reporting</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="ipv6-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 IPv6 Key Differences</span>
+        <span class="mnemonic-highlight">"FAN CS" — IPv6 improvements</span>
+        <p><strong>F</strong>ixed header | <strong>A</strong>utoconfig (SLAAC) | <strong>N</strong>o checksum in header | <strong>C</strong>rypto built-in (IPSec) | <strong>S</strong>impler routing</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== APPLICATION LAYER DIVIDER ======== -->
+<div class="unit-divider">
+  <div class="unit-title">🌐 Unit 03 — Application Layer</div>
+  <hr>
+</div>
+
+<!-- 7. APP LAYER PARADIGMS -->
+<div class="topic-block" id="app-paradigm">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent)">07</div>
+    <h2>Application Layer Paradigms & Client-Server</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'app-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'app-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'app-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'app-rev')">📝 Revision</button>
+    </div>
+
+    <div class="tab-content active" id="app-explain">
+      <div class="explain-box">
+        <p><strong>3 main paradigms (communication styles):</strong></p>
+        <table>
+          <tr><th>Paradigm</th><th>Description</th><th>Example</th></tr>
+          <tr><td>Client-Server</td><td>Client request karta hai, server respond karta hai</td><td>Web browsing, Email</td></tr>
+          <tr><td>P2P</td><td>Har node client bhi server bhi</td><td>BitTorrent, Skype</td></tr>
+          <tr><td>Mixed (Hybrid)</td><td>P2P + central server</td><td>Napster, WhatsApp</td></tr>
+        </table>
+        <br>
+        <p><strong>Client-Server Model:</strong></p>
+        <ul class="points-list">
+          <li>Server always-on hota hai, fixed IP pe</li>
+          <li>Client kabhi bhi connect kar sakta hai</li>
+          <li>Clients directly communicate nahi karte (server through)</li>
+          <li>Scalability ke liye data centers use hote hain</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="app-keys">
+      <div class="keywords">
+        <span class="kw">Client-Server</span><span class="kw">P2P</span><span class="kw">Request-Response</span>
+        <span class="kw">Port Number</span><span class="kw">Well-known Ports</span><span class="kw">Socket</span>
+        <span class="kw">Stateless</span><span class="kw">Stateful</span><span class="kw">Application Protocol</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="app-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>Client-Server model kya hai? Advantages kya hain?</li>
+          <li>Well-known port numbers ke 5 examples do.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>Client-Server vs P2P architecture compare karo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="app-rev">
+      <div class="revision-box">
+        <ul>
+          <li>HTTP=80, HTTPS=443, FTP=21, SSH=22, SMTP=25, DNS=53, POP3=110, IMAP=143</li>
+          <li>Client-Server: centralized control, easy to manage</li>
+          <li>P2P: decentralized, scalable, but hard to manage</li>
+          <li>Well-known ports: 0-1023 | Registered: 1024-49151 | Dynamic: 49152+</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. STANDARD APPS (DNS, HTTP, FTP, EMAIL) -->
+<div class="topic-block" id="std-apps">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent2)">08</div>
+    <h2>Standard Applications — DNS, HTTP, FTP, Email</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'stdapp-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'stdapp-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'stdapp-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'stdapp-rev')">📝 Revision</button>
+    </div>
+
+    <div class="tab-content active" id="stdapp-explain">
+      <div class="explain-box">
+        <p><strong>DNS (Domain Name System) — Port 53:</strong></p>
+        <ul class="points-list">
+          <li>Domain name → IP address translate karta hai. Jaise google.com → 142.250.x.x</li>
+          <li>Hierarchical: Root → TLD (.com) → Authoritative nameserver</li>
+          <li>Iterative vs Recursive resolution</li>
+        </ul>
+        <br>
+        <p><strong>HTTP (HyperText Transfer Protocol) — Port 80/443:</strong></p>
+        <ul class="points-list">
+          <li>Web pages download karne ke liye. Stateless protocol.</li>
+          <li>Methods: GET, POST, PUT, DELETE, HEAD</li>
+          <li>Status codes: 200 OK, 301 Redirect, 404 Not Found, 500 Server Error</li>
+          <li>HTTP/1.1: persistent connections | HTTP/2: multiplexing</li>
+        </ul>
+        <br>
+        <p><strong>FTP (File Transfer Protocol) — Port 20/21:</strong></p>
+        <ul class="points-list">
+          <li>Port 21 = control connection | Port 20 = data connection</li>
+          <li>Active vs Passive mode</li>
+        </ul>
+        <br>
+        <p><strong>Email — SMTP/POP3/IMAP:</strong></p>
+        <table>
+          <tr><th>Protocol</th><th>Port</th><th>Use</th></tr>
+          <tr><td>SMTP</td><td>25/587</td><td>Send email (server to server)</td></tr>
+          <tr><td>POP3</td><td>110</td><td>Receive + download + delete from server</td></tr>
+          <tr><td>IMAP</td><td>143</td><td>Receive + sync on server (multiple devices)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-content" id="stdapp-keys">
+      <div class="keywords">
+        <span class="kw">DNS Resolution</span><span class="kw">Recursive vs Iterative</span>
+        <span class="kw">HTTP Methods</span><span class="kw">Status Codes</span><span class="kw">Stateless</span>
+        <span class="kw">FTP Active/Passive</span><span class="kw">SMTP</span><span class="kw">POP3 vs IMAP</span>
+        <span class="kw">Persistent Connection</span><span class="kw">Cookie</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="stdapp-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>DNS kya hai? Resolution process explain karo.</li>
+          <li>POP3 aur IMAP mein kya farq hai?</li>
+          <li>FTP mein active aur passive mode kya hote hain?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>HTTP protocol kaise kaam karta hai? Methods aur status codes explain karo.</li>
+          <li>Email sending process (SMTP) explain karo with step-by-step diagram.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Application Layer standard protocols (DNS, HTTP, FTP, SMTP) ko unke operation, port numbers, aur use cases ke saath detail mein explain karo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="stdapp-rev">
+      <div class="revision-box">
+        <ul>
+          <li>DNS: UDP port 53 (queries), TCP port 53 (zone transfers)</li>
+          <li>HTTP stateless hai — cookies se state maintain karte hain</li>
+          <li>FTP: 2 connections — control (21) + data (20)</li>
+          <li>SMTP = push | POP3 = pull+delete | IMAP = pull+sync</li>
+          <li>HTTP 1.0 = non-persistent | 1.1 = persistent (default)</li>
+          <li>HTTPS = HTTP + TLS/SSL</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. P2P -->
+<div class="topic-block" id="p2p">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent3)">09</div>
+    <h2>P2P (Peer-to-Peer)</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'p2p-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'p2p-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'p2p-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'p2p-rev')">📝 Revision</button>
+    </div>
+
+    <div class="tab-content active" id="p2p-explain">
+      <div class="explain-box">
+        <p>P2P mein koi dedicated server nahi hota. <span class="hl">Har node (peer) client bhi hai aur server bhi.</span></p>
+        <p><strong>Types:</strong></p>
+        <ul class="points-list">
+          <li><strong>Pure P2P:</strong> No central server. Gnutella jaisa.</li>
+          <li><strong>Hybrid P2P:</strong> Central index server but direct peer transfer. Napster.</li>
+          <li><strong>Structured P2P (DHT):</strong> Distributed Hash Table se files locate karna. BitTorrent/Chord.</li>
+        </ul>
+        <br>
+        <p><strong>BitTorrent:</strong> File ko pieces mein todta hai. Seeders (complete file wale) aur Leechers (download kar rahe). Tracker se peer list milti hai.</p>
+        <p><strong>Advantages:</strong> Highly scalable, no single point of failure, cost effective.</p>
+        <p><strong>Disadvantages:</strong> Security issues, harder to control, inconsistent performance.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="p2p-keys">
+      <div class="keywords">
+        <span class="kw">Peer</span><span class="kw">Seeder</span><span class="kw">Leecher</span>
+        <span class="kw">Tracker</span><span class="kw">DHT</span><span class="kw">Torrent</span>
+        <span class="kw">Unstructured P2P</span><span class="kw">Structured P2P</span><span class="kw">Chord</span>
+        <span class="kw">Overlay Network</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="p2p-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>P2P architecture kya hai? Client-Server se kaise alag hai?</li>
+          <li>BitTorrent kaise kaam karta hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>Structured vs Unstructured P2P compare karo. DHT kya hai?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="p2p-rev">
+      <div class="revision-box">
+        <ul>
+          <li>P2P = no dedicated server, every peer = client + server</li>
+          <li>BitTorrent: .torrent file + tracker + pieces</li>
+          <li>DHT = central server ke bina file location ka pata lagao</li>
+          <li>Napster = hybrid (central index, direct transfer) — DMCA se band!</li>
+          <li>Skype = hybrid P2P (supernodes use karta hai)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10. SOCKET INTRO -->
+<div class="topic-block" id="socket-intro">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent4); color:#000">10</div>
+    <h2>Socket Interface (Application Layer)</h2>
+    <span class="topic-unit">Unit 3</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'sock-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sock-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sock-rev')">📝 Revision</button>
+    </div>
+
+    <div class="tab-content active" id="sock-explain">
+      <div class="explain-box">
+        <p><span class="hl">Socket = application aur network ke beech ka door/endpoint</span>. Jaise phone mein speaker/mic interface hota hai, waisa.</p>
+        <p><strong>Socket = IP Address + Port Number</strong></p>
+        <p>Jaise: 192.168.1.1:80</p>
+        <br>
+        <p><strong>Socket Types:</strong></p>
+        <ul class="points-list">
+          <li><strong>SOCK_STREAM:</strong> TCP-based, connection-oriented, reliable</li>
+          <li><strong>SOCK_DGRAM:</strong> UDP-based, connectionless, fast but unreliable</li>
+          <li><strong>SOCK_RAW:</strong> Direct IP-level access (for ping, etc.)</li>
+        </ul>
+        <div class="tip"><strong>⚡ Socket Programming topic Unit 4 mein zyada detail mein aata hai — dekho topic #16!</strong></div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sock-keys">
+      <div class="keywords">
+        <span class="kw">Socket</span><span class="kw">IP + Port</span><span class="kw">SOCK_STREAM</span>
+        <span class="kw">SOCK_DGRAM</span><span class="kw">bind()</span><span class="kw">connect()</span>
+        <span class="kw">listen()</span><span class="kw">accept()</span><span class="kw">send/recv</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sock-rev">
+      <div class="revision-box">
+        <ul>
+          <li>Socket = IP address + Port number</li>
+          <li>TCP Socket: stream-based, reliable</li>
+          <li>UDP Socket: datagram-based, fast</li>
+          <li>Server sequence: socket() → bind() → listen() → accept() → recv/send</li>
+          <li>Client sequence: socket() → connect() → send/recv</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== UNIT 4 DIVIDER ======== -->
+<div class="unit-divider">
+  <div class="unit-title">🎬 Unit 04 — Multimedia, QoS & Network Mgmt</div>
+  <hr>
+</div>
+
+<!-- 11. MULTIMEDIA & QoS -->
+<div class="topic-block" id="multimedia">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent)">11</div>
+    <h2>Multimedia & Quality of Service (QoS)</h2>
+    <span class="topic-unit">Unit 4</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'mm-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'mm-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'mm-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'mm-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'mm-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="mm-explain">
+      <div class="explain-box">
+        <p><strong>Multimedia Data Types:</strong> Audio, Video, Text, Image. Bandwidth-hungry hote hain.</p>
+        <p><strong>Streaming Types:</strong></p>
+        <ul class="points-list">
+          <li><strong>Stored Streaming:</strong> Pre-recorded content. Buffer karke chalao. (YouTube)</li>
+          <li><strong>Live Streaming:</strong> Real-time encoding + transmit. (Live news)</li>
+          <li><strong>Real-time interactive:</strong> Bidirectional, delay-sensitive. (Video call)</li>
+        </ul>
+        <br>
+        <p><strong>Real-Time Protocols:</strong></p>
+        <table>
+          <tr><th>Protocol</th><th>Full Form</th><th>Role</th></tr>
+          <tr><td>RTP</td><td>Real-time Transport Protocol</td><td>Audio/video data carry karta hai</td></tr>
+          <tr><td>RTCP</td><td>RTP Control Protocol</td><td>Quality monitor karta hai (feedback)</td></tr>
+          <tr><td>RTSP</td><td>Real-time Streaming Protocol</td><td>VCR-like control (play/pause/stop)</td></tr>
+          <tr><td>SIP</td><td>Session Initiation Protocol</td><td>VoIP calls setup karta hai</td></tr>
+        </table>
+        <br>
+        <p><strong>QoS — Quality of Service:</strong> Network resources guarantee karna specific traffic ke liye.</p>
+        <p><strong>QoS Parameters:</strong> Bandwidth, Delay (Latency), Jitter (delay variation), Packet Loss</p>
+        <p><strong>QoS Techniques:</strong></p>
+        <ul class="points-list">
+          <li><strong>Traffic Shaping:</strong> Rate limit karna (Token Bucket, Leaky Bucket)</li>
+          <li><strong>Scheduling:</strong> Priority queuing, WFQ (Weighted Fair Queuing)</li>
+          <li><strong>Intserv (Integrated Services):</strong> RSVP se resources reserve karo</li>
+          <li><strong>Diffserv (Differentiated Services):</strong> Traffic classes pe based treatment</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="mm-keys">
+      <div class="keywords">
+        <span class="kw">RTP</span><span class="kw">RTCP</span><span class="kw">RTSP</span><span class="kw">SIP</span>
+        <span class="kw">Jitter</span><span class="kw">Latency</span><span class="kw">Bandwidth</span>
+        <span class="kw">Packet Loss</span><span class="kw">Leaky Bucket</span><span class="kw">Token Bucket</span>
+        <span class="kw">Intserv</span><span class="kw">Diffserv</span><span class="kw">RSVP</span>
+        <span class="kw">Buffering</span><span class="kw">Jitter Buffer</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="mm-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>QoS kya hai? Iske 4 main parameters kya hain?</li>
+          <li>RTP aur RTCP ke roles explain karo.</li>
+          <li>Leaky Bucket aur Token Bucket algorithms mein farq kya hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>Real-time multimedia ke liye network requirements kya hain? RTP/RTCP detail mein samjhao.</li>
+          <li>Intserv vs Diffserv QoS models compare karo.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Multimedia networking aur QoS ka poora concept explain karo — data types, streaming types, real-time protocols (RTP/RTCP/RTSP/SIP), jitter, buffering, aur QoS techniques (Leaky Bucket, Token Bucket, Diffserv, Intserv) ke saath.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="mm-rev">
+      <div class="revision-box">
+        <ul>
+          <li>RTP runs over UDP (not TCP) — speed priority hai</li>
+          <li>RTCP = monitoring only, no data</li>
+          <li>Jitter = delay ka variation — voice calls mein problem</li>
+          <li>Leaky Bucket = fixed rate output (meter ki tarah)</li>
+          <li>Token Bucket = burst allow karta hai (tokens consume karo)</li>
+          <li>RSVP = Resource Reservation Protocol (Intserv mein)</li>
+          <li>DSCP = Diffserv Code Point (Diffserv mein field)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="mm-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 QoS Parameters Trick</span>
+        <span class="mnemonic-highlight">BaDJaP = Bad DJ plays?</span>
+        <p><strong>Ba</strong>ndwidth → <strong>D</strong>elay → <strong>J</strong>itter → <strong>P</strong>acket Loss</p>
+        <br>
+        <span class="trick-label">Leaky vs Token Bucket:</span>
+        <p><strong>Leaky</strong> = paani bhar do, constant drip rate — burst nahi (strict rate)</p>
+        <p><strong>Token</strong> = tokens jama karo, phir burst karo — flexible</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 12. SNMP & ASN.1 -->
+<div class="topic-block" id="snmp">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent2)">12</div>
+    <h2>Network Management — SNMP & ASN.1</h2>
+    <span class="topic-unit">Unit 4</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'snmp-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'snmp-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'snmp-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'snmp-rev')">📝 Revision</button>
+    </div>
+
+    <div class="tab-content active" id="snmp-explain">
+      <div class="explain-box">
+        <p><span class="hl">SNMP = Simple Network Management Protocol</span>. Network devices (routers, switches, servers) ko remotely monitor aur manage karne ka protocol.</p>
+        <p><strong>Components:</strong></p>
+        <ul class="points-list">
+          <li><strong>Manager:</strong> Central system jo devices monitor karta hai (NMS — Network Management Station)</li>
+          <li><strong>Agent:</strong> Har managed device pe chhota software. Manager ke commands pe respond karta hai.</li>
+          <li><strong>MIB (Management Information Base):</strong> Database of manageable objects. Har device ka ek MIB hota hai.</li>
+        </ul>
+        <br>
+        <p><strong>SNMP Operations:</strong></p>
+        <table>
+          <tr><th>Operation</th><th>Who sends?</th><th>Purpose</th></tr>
+          <tr><td>GetRequest</td><td>Manager</td><td>Agent se value maango</td></tr>
+          <tr><td>GetNextRequest</td><td>Manager</td><td>Next MIB entry maango</td></tr>
+          <tr><td>SetRequest</td><td>Manager</td><td>Agent pe value set karo</td></tr>
+          <tr><td>GetResponse</td><td>Agent</td><td>Request ka reply</td></tr>
+          <tr><td>Trap</td><td>Agent</td><td>Emergency alert bhejo (unsolicited)</td></tr>
+        </table>
+        <br>
+        <p><strong>SNMP Versions:</strong> v1 (basic, no security), v2 (bulk transfer), v3 (security — encryption + auth)</p>
+        <br>
+        <p><strong>ASN.1 (Abstract Syntax Notation One):</strong> Data structures define karne ki language. SNMP messages ko encode karne ke liye BER (Basic Encoding Rules) use hota hai ASN.1 ke saath.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="snmp-keys">
+      <div class="keywords">
+        <span class="kw">SNMP Manager</span><span class="kw">SNMP Agent</span><span class="kw">MIB</span>
+        <span class="kw">OID</span><span class="kw">GetRequest</span><span class="kw">SetRequest</span>
+        <span class="kw">Trap</span><span class="kw">UDP Port 161/162</span>
+        <span class="kw">SNMPv3 Security</span><span class="kw">ASN.1</span><span class="kw">BER</span>
+        <span class="kw">Community String</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="snmp-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>SNMP kya hai? Iske components kya hain?</li>
+          <li>SNMP Trap kya hota hai? Normal polling se kaise alag hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>SNMP ke operations (Get, Set, Trap) explain karo with diagram.</li>
+          <li>ASN.1 kya hai? SNMP mein iska kya role hai?</li>
+          <li>SNMPv1 vs v2 vs v3 compare karo.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Network Management architecture explain karo. SNMP ke saath Manager, Agent, MIB ka role batao. SNMP operations, message formats, aur versions (v1, v2, v3) detail mein explain karo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="snmp-rev">
+      <div class="revision-box">
+        <ul>
+          <li>SNMP = UDP, Port 161 (agent) aur 162 (trap)</li>
+          <li>MIB = tree structure, OID (Object Identifier) se access</li>
+          <li>Trap = agent → manager (bina request ke, emergency mein)</li>
+          <li>Community string = password like field (v1/v2 mein plain text!)</li>
+          <li>SNMPv3 = USM (User Security Model), encryption, auth</li>
+          <li>ASN.1 = platform-independent data description language</li>
+          <li>BER = ASN.1 ko binary mein encode karna</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SECURITY DIVIDER ======== -->
+<div class="unit-divider">
+  <div class="unit-title">🔐 Unit 04 — Network Security</div>
+  <hr>
+</div>
+
+<!-- 13. CIPHERS -->
+<div class="topic-block" id="ciphers">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent3)">13</div>
+    <h2>Ciphers & Cryptography Basics</h2>
+    <span class="topic-unit">Unit 4</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'cipher-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'cipher-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'cipher-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'cipher-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'cipher-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="cipher-explain">
+      <div class="explain-box">
+        <p><strong>Cryptography</strong> = data ko secret banana. <span class="hl">Plaintext → [Encryption] → Ciphertext → [Decryption] → Plaintext</span></p>
+        <br>
+        <p><strong>Types of Ciphers:</strong></p>
+        <table>
+          <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+          <tr><td>Substitution</td><td>Ek character dusre se replace</td><td>Caesar Cipher (shift by 3)</td></tr>
+          <tr><td>Transposition</td><td>Characters ki position change</td><td>Rail Fence, Columnar</td></tr>
+          <tr><td>Block Cipher</td><td>Fixed-size blocks mein encrypt</td><td>DES, AES, 3DES</td></tr>
+          <tr><td>Stream Cipher</td><td>Bit by bit/byte by byte encrypt</td><td>RC4, ChaCha20</td></tr>
+        </table>
+        <br>
+        <p><strong>Symmetric vs Asymmetric:</strong></p>
+        <table>
+          <tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr>
+          <tr><td>Keys</td><td>Same key for encrypt/decrypt</td><td>Public + Private key pair</td></tr>
+          <tr><td>Speed</td><td>Fast</td><td>Slow</td></tr>
+          <tr><td>Use</td><td>Bulk data encryption</td><td>Key exchange, digital signatures</td></tr>
+          <tr><td>Examples</td><td>AES, DES, 3DES</td><td>RSA, ECC, Diffie-Hellman</td></tr>
+          <tr><td>Problem</td><td>Key distribution</td><td>Computationally expensive</td></tr>
+        </table>
+        <br>
+        <p><strong>Hash Functions:</strong> Input → fixed-size digest. One-way. MD5 (128-bit), SHA-1 (160-bit), SHA-256 (256-bit).</p>
+        <p><strong>Digital Signature:</strong> Private key se sign → Public key se verify. Authentication + Non-repudiation.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="cipher-keys">
+      <div class="keywords">
+        <span class="kw">Symmetric (AES, DES)</span><span class="kw">Asymmetric (RSA)</span>
+        <span class="kw">Public Key</span><span class="kw">Private Key</span><span class="kw">Hash Function</span>
+        <span class="kw">MD5</span><span class="kw">SHA-256</span><span class="kw">Digital Signature</span>
+        <span class="kw">PKI</span><span class="kw">Certificate</span><span class="kw">CA</span>
+        <span class="kw">Diffie-Hellman</span><span class="kw">Caesar Cipher</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="cipher-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>Symmetric aur Asymmetric encryption mein difference kya hai?</li>
+          <li>Hash function kya hai? Properties kya hoti hain?</li>
+          <li>Caesar Cipher kya hai? Example do.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>RSA encryption algorithm explain karo (key generation steps).</li>
+          <li>Digital Signature kaise kaam karta hai? Non-repudiation kya hai?</li>
+          <li>DES vs AES compare karo.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Cryptography fundamentals explain karo — substitution/transposition ciphers, symmetric vs asymmetric encryption, hash functions, digital signatures, aur PKI ke saath.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="cipher-rev">
+      <div class="revision-box">
+        <ul>
+          <li>AES = 128/192/256 bit key, most secure symmetric cipher today</li>
+          <li>DES = 56-bit key, outdated (brute-forceable)</li>
+          <li>RSA = based on prime factorization, 2048+ bit keys</li>
+          <li>Diffie-Hellman = key exchange (not encryption)</li>
+          <li>Hash = one-way, same input → same output always</li>
+          <li>Digital Signature: hash the message → encrypt with private key</li>
+          <li>Certificate Authority (CA) = trusted third party for public keys</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="cipher-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 Symmetric vs Asymmetric Trick</span>
+        <span class="mnemonic-highlight">Symmetric = Sibling keys (same)</span>
+        <span class="mnemonic-highlight">Asymmetric = Alag keys (different)</span>
+        <p style="margin-top:8px;"><strong>RSA mnemonic:</strong> "Rivest–Shamir–Adleman — Really Slow Algorithm" 😅 (slow but secure!)</p>
+        <br>
+        <p><strong>Hash properties:</strong> <strong>C</strong>ollision resistant, <strong>O</strong>ne-way, <strong>D</strong>eterministic, <strong>E</strong>fficient = <strong>CODE</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 14. SECURITY PROTOCOLS -->
+<div class="topic-block" id="security">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent4); color:#000">14</div>
+    <h2>Application, Transport & Network Security</h2>
+    <span class="topic-unit">Unit 4</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'sec-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sec-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sec-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sec-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sec-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="sec-explain">
+      <div class="explain-box">
+        <p><strong>Security at different layers:</strong></p>
+        <br>
+        <p>🔵 <strong>Application Layer Security:</strong></p>
+        <ul class="points-list">
+          <li><strong>PGP (Pretty Good Privacy):</strong> Email security — encryption + digital signature</li>
+          <li><strong>S/MIME:</strong> Email ke liye certificate-based security</li>
+          <li><strong>SSH (Secure Shell):</strong> Remote login securely, Port 22. Telnet ka secure replacement.</li>
+          <li><strong>HTTPS:</strong> HTTP + TLS — web transactions secure karna</li>
+        </ul>
+        <br>
+        <p>🟡 <strong>Transport Layer Security:</strong></p>
+        <ul class="points-list">
+          <li><strong>SSL (Secure Sockets Layer):</strong> Purana, now deprecated. Basis of TLS.</li>
+          <li><strong>TLS (Transport Layer Security):</strong> SSL ka successor. Handshake → key exchange → encrypted communication.</li>
+          <li><strong>TLS Handshake steps:</strong> Client Hello → Server Hello + Certificate → Key Exchange → Finished</li>
+        </ul>
+        <br>
+        <p>🔴 <strong>Network Layer Security:</strong></p>
+        <ul class="points-list">
+          <li><strong>IPSec:</strong> IP packets ko encrypt aur authenticate karna. VPN mein use hota hai.</li>
+          <li><strong>Two modes:</strong> Transport Mode (payload only encrypt) vs Tunnel Mode (full packet encrypt — VPN!)</li>
+          <li><strong>Two protocols:</strong> AH (Authentication Header) — integrity only | ESP (Encapsulating Security Payload) — encryption + integrity</li>
+          <li><strong>IKE:</strong> Internet Key Exchange — IPSec ke liye keys negotiate karna</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sec-keys">
+      <div class="keywords">
+        <span class="kw">PGP</span><span class="kw">SSH</span><span class="kw">SSL</span><span class="kw">TLS</span>
+        <span class="kw">TLS Handshake</span><span class="kw">IPSec</span><span class="kw">AH</span><span class="kw">ESP</span>
+        <span class="kw">Transport Mode</span><span class="kw">Tunnel Mode</span><span class="kw">VPN</span>
+        <span class="kw">IKE</span><span class="kw">Certificate</span><span class="kw">Kerberos</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sec-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>IPSec kya hai? AH aur ESP mein farq kya hai?</li>
+          <li>SSL aur TLS mein kya farq hai?</li>
+          <li>SSH kya hai aur Telnet se kaise better hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>TLS Handshake process step-by-step explain karo.</li>
+          <li>IPSec Transport Mode vs Tunnel Mode compare karo with diagram.</li>
+          <li>PGP email security kaise provide karta hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Network security at different layers (Application, Transport, Network) explain karo. PGP, TLS, IPSec ke saath security goals (CIA triad) bhi explain karo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sec-rev">
+      <div class="revision-box">
+        <ul>
+          <li><strong>CIA Triad:</strong> Confidentiality, Integrity, Availability</li>
+          <li>SSL deprecated → TLS 1.2/1.3 use karo</li>
+          <li>IPSec = mandatory in IPv6, optional in IPv4</li>
+          <li>AH = authentication only (no encryption)</li>
+          <li>ESP = authentication + encryption ✓</li>
+          <li>Tunnel Mode = entire packet encrypt (used in VPN)</li>
+          <li>Transport Mode = only payload encrypt (end-to-end)</li>
+          <li>SSH uses asymmetric for auth, symmetric for data</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sec-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 CIA Triad yaad karo</span>
+        <span class="mnemonic-highlight">C-I-A = "Confidentiality Is Always important"</span>
+        <p>Confidentiality (sirf authorized log dekhe), Integrity (data change na ho), Availability (system available rahe)</p>
+        <br>
+        <span class="trick-label">AH vs ESP:</span>
+        <span class="mnemonic-highlight">AH = Authentication Hai (no encryption)</span>
+        <span class="mnemonic-highlight">ESP = Encryption Sabse Pehle</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 15. FIREWALLS -->
+<div class="topic-block" id="firewalls">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent2)">15</div>
+    <h2>Firewalls</h2>
+    <span class="topic-unit">Unit 4</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'fw-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'fw-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'fw-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'fw-rev')">📝 Revision</button>
+    </div>
+
+    <div class="tab-content active" id="fw-explain">
+      <div class="explain-box">
+        <p><span class="hl">Firewall = Network ka security guard</span>. Trusted internal network aur untrusted external network (internet) ke beech barrier.</p>
+        <br>
+        <p><strong>Types of Firewalls:</strong></p>
+        <table>
+          <tr><th>Type</th><th>Works at</th><th>How?</th><th>Pros/Cons</th></tr>
+          <tr><td>Packet Filter</td><td>Network Layer</td><td>IP/port rules pe allow/deny</td><td>Fast but no context</td></tr>
+          <tr><td>Stateful Inspection</td><td>Network/Transport</td><td>Connection state track karta hai</td><td>Better security, more overhead</td></tr>
+          <tr><td>Application Gateway (Proxy)</td><td>Application Layer</td><td>Application-specific filtering</td><td>Most secure, slowest</td></tr>
+          <tr><td>Next-Gen (NGFW)</td><td>All layers</td><td>DPI, IDS/IPS, SSL inspection</td><td>Expensive but comprehensive</td></tr>
+        </table>
+        <br>
+        <p><strong>DMZ (DeMilitarized Zone):</strong> Public servers (web, mail) ko internal network se alag ek special zone mein rakhna.</p>
+        <p><strong>IDS vs IPS:</strong></p>
+        <ul class="points-list">
+          <li><strong>IDS (Intrusion Detection System):</strong> Attack detect karo, alert karo. Passive.</li>
+          <li><strong>IPS (Intrusion Prevention System):</strong> Attack detect karo + block karo. Active.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="fw-keys">
+      <div class="keywords">
+        <span class="kw">Packet Filter</span><span class="kw">Stateful Inspection</span>
+        <span class="kw">Application Gateway</span><span class="kw">Proxy Firewall</span>
+        <span class="kw">DMZ</span><span class="kw">ACL</span><span class="kw">IDS</span><span class="kw">IPS</span>
+        <span class="kw">NGFW</span><span class="kw">Deep Packet Inspection</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="fw-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>Firewall kya hai? Iske types kya hain?</li>
+          <li>IDS aur IPS mein kya farq hai?</li>
+          <li>DMZ kya hai aur kyun use karte hain?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>Packet filtering vs Stateful Inspection firewall compare karo.</li>
+          <li>Application Gateway firewall kaise kaam karta hai? Advantages kya hain?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Firewall types (Packet Filter, Stateful, Application Gateway), DMZ, IDS/IPS ko detail mein explain karo. Network security architecture describe karo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="fw-rev">
+      <div class="revision-box">
+        <ul>
+          <li>Packet Filter = simplest, Layer 3, ACL-based rules</li>
+          <li>Stateful = connection table maintain karta hai</li>
+          <li>Proxy firewall = har connection proxy ke through</li>
+          <li>DMZ = semi-trusted zone (public servers ke liye)</li>
+          <li>IDS = detect only | IPS = detect + prevent</li>
+          <li>Firewall limitations: encrypted traffic, insider attacks nahi rok sakta</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SOCKET PROG DIVIDER ======== -->
+<div class="unit-divider">
+  <div class="unit-title">💻 Unit 04 — Socket Programming</div>
+  <hr>
+</div>
+
+<!-- 16. SOCKET PROGRAMMING -->
+<div class="topic-block" id="socket-prog">
+  <div class="topic-header">
+    <div class="topic-num" style="background:var(--accent)">16</div>
+    <h2>Socket Programming</h2>
+    <span class="topic-unit">Unit 4</span>
+  </div>
+  <div class="topic-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'sp-explain')">📖 Explanation</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sp-keys')">🔑 Keywords</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sp-qs')">❓ Questions</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sp-rev')">📝 Revision</button>
+      <button class="tab-btn" onclick="switchTab(this, 'sp-mnemo')">🧠 Trick</button>
+    </div>
+
+    <div class="tab-content active" id="sp-explain">
+      <div class="explain-box">
+        <p><strong>Socket Programming</strong> = programs mein networking implement karna. C/Python dono mein same concepts.</p>
+        <br>
+        <p><strong>TCP Server-Client Flow:</strong></p>
+        <table>
+          <tr><th>Server Side</th><th>Client Side</th></tr>
+          <tr><td>socket() — create socket</td><td>socket() — create socket</td></tr>
+          <tr><td>bind() — port assign karo</td><td>—</td></tr>
+          <tr><td>listen() — wait for connections</td><td>—</td></tr>
+          <tr><td>accept() — connection accept karo</td><td>connect() — server se connect karo</td></tr>
+          <tr><td>recv()/send()</td><td>send()/recv()</td></tr>
+          <tr><td>close()</td><td>close()</td></tr>
+        </table>
+        <br>
+        <p><strong>UDP Server-Client Flow (simpler):</strong></p>
+        <ul class="points-list">
+          <li>Server: socket() → bind() → recvfrom() → sendto()</li>
+          <li>Client: socket() → sendto() → recvfrom()</li>
+          <li>No listen()/accept()/connect() — UDP connectionless hai!</li>
+        </ul>
+        <br>
+        <p><strong>Python TCP Example (conceptual):</strong></p>
+        <pre style="background:#0a0c11;padding:14px;border-radius:8px;font-size:0.8rem;font-family:'JetBrains Mono',monospace;color:#e8eaf0;overflow-x:auto">
+<span style="color:#7c6af7"># Server</span>
+import socket
+s = socket.socket()       <span style="color:#56cf87"># Create TCP socket</span>
+s.bind(('', 12345))       <span style="color:#56cf87"># Bind to port</span>
+s.listen(5)               <span style="color:#56cf87"># Listen for connections</span>
+conn, addr = s.accept()   <span style="color:#56cf87"># Accept connection</span>
+data = conn.recv(1024)    <span style="color:#56cf87"># Receive data</span>
+conn.send(b"Hello!")      <span style="color:#56cf87"># Send data</span>
+conn.close()
+
+<span style="color:#7c6af7"># Client</span>
+s = socket.socket()
+s.connect(('server_ip', 12345))
+s.send(b"Hi Server!")
+data = s.recv(1024)
+s.close()
+        </pre>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sp-keys">
+      <div class="keywords">
+        <span class="kw">socket()</span><span class="kw">bind()</span><span class="kw">listen()</span>
+        <span class="kw">accept()</span><span class="kw">connect()</span><span class="kw">send()/recv()</span>
+        <span class="kw">sendto()/recvfrom()</span><span class="kw">close()</span>
+        <span class="kw">AF_INET</span><span class="kw">SOCK_STREAM (TCP)</span><span class="kw">SOCK_DGRAM (UDP)</span>
+        <span class="kw">Blocking vs Non-blocking</span><span class="kw">Port Binding</span>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sp-qs">
+      <div class="q-section">
+        <span class="q-label q3">3 Marks</span>
+        <ul class="q-list q3-border">
+          <li>TCP socket programming mein server aur client ke steps kya hain?</li>
+          <li>SOCK_STREAM aur SOCK_DGRAM mein kya farq hai?</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q5">5 Marks</span>
+        <ul class="q-list q5-border">
+          <li>TCP vs UDP socket programming compare karo with steps.</li>
+          <li>Python ya C mein simple TCP echo server ka code likhkar explain karo.</li>
+        </ul>
+      </div>
+      <div class="q-section">
+        <span class="q-label q10">10 Marks</span>
+        <ul class="q-list q10-border">
+          <li>Socket programming concepts explain karo. TCP client-server program likhkar explain karo (pseudo-code acceptable). UDP socket ka bhi mention karo differences ke saath.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sp-rev">
+      <div class="revision-box">
+        <ul>
+          <li>AF_INET = IPv4 | AF_INET6 = IPv6 | AF_UNIX = local</li>
+          <li>TCP: connection-oriented → listen() + accept() zaroori</li>
+          <li>UDP: connectionless → sirf sendto/recvfrom</li>
+          <li>bind() = server pe zaroori, client pe optional</li>
+          <li>listen(backlog) = pending connections queue size</li>
+          <li>accept() = blocking call — blocks until client connects</li>
+          <li>Concurrent server = fork() ya threads use karta hai</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tab-content" id="sp-mnemo">
+      <div class="mnemonic-box">
+        <span class="trick-label">🧠 TCP Server Steps Order</span>
+        <span class="mnemonic-highlight">"Some Brilliant Ladies Are Sending Roses Carefully"</span>
+        <p><strong>S</strong>ocket → <strong>B</strong>ind → <strong>L</strong>isten → <strong>A</strong>ccept → <strong>S</strong>end/Recv → <strong>R</strong>esponse → <strong>C</strong>lose</p>
+        <br>
+        <span class="trick-label">Client Steps:</span>
+        <span class="mnemonic-highlight">"Some Cool Snakes Run Quietly"</span>
+        <p><strong>S</strong>ocket → <strong>C</strong>onnect → <strong>S</strong>end → <strong>R</strong>eceive → <strong>Q</strong>uit (close)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK REVISION CARD -->
+<div style="background:linear-gradient(135deg,#1a1025,#0d1a2e);border:1px solid var(--accent);border-radius:16px;padding:28px;margin-top:20px;">
+  <h2 style="color:var(--accent4);margin-bottom:16px;font-size:1.2rem;">⚡ LAST-NIGHT QUICK REVISION — All Topics</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;font-size:0.78rem;">
+      <div style="color:var(--accent3);font-weight:700;margin-bottom:8px;">Network Layer</div>
+      <div>• IPv4=32bit, IPv6=128bit</div>
+      <div>• Subnetting: 2ⁿ subnets, 2ʰ-2 hosts</div>
+      <div>• ICMP: ping(8→0), traceroute(TTL=11)</div>
+      <div>• RIP=DV(max15), OSPF=LS(Dijkstra), BGP=PV</div>
+    </div>
+    <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;font-size:0.78rem;">
+      <div style="color:var(--accent3);font-weight:700;margin-bottom:8px;">Application Layer</div>
+      <div>• DNS=53, HTTP=80, FTP=20/21</div>
+      <div>• SMTP=25, POP3=110, IMAP=143</div>
+      <div>• P2P: BitTorrent, DHT, Seeder/Leecher</div>
+      <div>• Socket = IP + Port</div>
+    </div>
+    <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;font-size:0.78rem;">
+      <div style="color:var(--accent4);font-weight:700;margin-bottom:8px;">Multimedia & QoS</div>
+      <div>• RTP(data), RTCP(control), RTSP(control stream)</div>
+      <div>• QoS: Bandwidth, Delay, Jitter, Packet Loss</div>
+      <div>• Leaky=fixed rate, Token=burst allowed</div>
+      <div>• Intserv(RSVP), Diffserv(DSCP)</div>
+    </div>
+    <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:14px;font-size:0.78rem;">
+      <div style="color:var(--accent4);font-weight:700;margin-bottom:8px;">SNMP & Security</div>
+      <div>• SNMP: Manager, Agent, MIB, Trap</div>
+      <div>• AES/DES=symmetric, RSA=asymmetric</div>
+      <div>• IPSec: AH(auth only) + ESP(auth+enc)</div>
+      <div>• Firewall: PacketFilter→Stateful→AppGW</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;text-align:center;font-size:1rem;color:var(--accent2);font-weight:700;">
+    🔥 Tu kar lega! All the best! 💪
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+  function switchTab(btn, contentId) {
+    const block = btn.closest('.topic-body');
+    block.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    block.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(contentId).classList.add('active');
+  }
+
+  // Sidebar active highlight
+  const sections = document.querySelectorAll('.topic-block');
+  const navLinks = document.querySelectorAll('.sidebar-section a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < 150) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
